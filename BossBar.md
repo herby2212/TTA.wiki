@@ -1,0 +1,1 @@
+Function overview and API explanation for the BossBar part of TTA.
