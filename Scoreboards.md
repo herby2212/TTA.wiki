@@ -24,7 +24,7 @@ This class features a **advanced scoreboard** with several features listed below
 
 **Result**
 
-
+![exampleScoreboard](https://user-images.githubusercontent.com/12448284/161738303-4f5939e0-34a3-4fa0-9dcc-e3cc9bc1fa2a.png)
 
 ## Methods
 
