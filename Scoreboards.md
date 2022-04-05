@@ -54,7 +54,7 @@ This class features a **advanced scoreboard** with several features listed below
 ### remove
 * `TTA_Scoreboards.remove();` - deletes the scoreboard and removes it from the player
     * should be executed on **PlayerQuitEvent**
-        * e.g. `TTA_Scoreboards.getScoreboardByPlayer(player).remove();`
+        * e.g. PlayerQuitEvent = e; `TTA_Scoreboards.getScoreboardByPlayer(e.getPlayer()).remove();`
     * e.g. `s.remove();`
 
 ## Static Methods
