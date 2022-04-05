@@ -28,6 +28,10 @@ This class features a **advanced scoreboard** with several features listed below
 
 ## Methods
 
+### getPlayer
+* `TTA_Scoreboards.getPlayer();` - returns the set player of the scoreboard
+    * e.g. `s.getPlayer();`
+
 ### updateTitle
 * `TTA_Scoreboards.updateTitle();` - updates title to the next iteration in the list
     * gets automatically executed by TTA every second
@@ -49,12 +53,26 @@ This class features a **advanced scoreboard** with several features listed below
 
 ### remove
 * `TTA_Scoreboards.remove();` - deletes the scoreboard and removes it from the player
+    * should be executed on **PlayerQuitEvent**
+        * e.g. `TTA_Scoreboards.getScoreboardByPlayer(player).remove();`
     * e.g. `s.remove();`
+
+## Static Methods
+
+### getScoreboards
+* `TTA_Scoreboards.getScoreboards();` - returns a collection of all created TTA_Scoreboards
+    * recommended use if you need to get the player when updating all scoreboards (see [Scheduled Content Updating](https://github.com/herby2212/TTA/wiki/Scoreboards/#scheduled-content-updating))
+
+### getScoreboardByPlayer
+* `TTA_Scoreboards.getScoreboardByPlayer(Player player);` - returns the TTA_Scoreboard for this player
+    * e.g. scoreboard for Player x -> `TTA_Scoreboards scoreboard = TTA_Scoreboards.getScoreboardByPlayer(x);`
+
+***
 
 ## Additional Informations
 
 ### Scheduled Content Updating
-If you want to update the content e.g. every second, with the current position of the player, the following way is recommended.
+If you want to update the content e.g. every second the following way is recommended.
 
 ```
 public static BukkitTask scoreboardcontent;
@@ -64,9 +82,20 @@ YourClass.scoreboardcontent = new BukkitRunnable() {
     @Override
     public void run() {
         try {
-            Location loc = player.getLocation();
-	    String playerLoc = "§aPosition X: §6"+ loc.getX() + " §aY: " + loc.getY() + " §aZ: " + loc.getZ();
-	    s.updateRow(2, playerLoc);
+            for(TTA_Scoreboards scoreboard : TTA_Scoreboards.getScoreboards()) {
+                Player player = scoreboard.getPlayer();
+                /**
+                 * If only the scoreboard for player X shall be 
+                 * updated the following if clause could be used.
+                 */
+                if(player == Bukkit.getPlayer("Name OR UUID of X")) {
+                    
+                }
+                Location loc = player.getLocation();
+                String playerLoc = "§aPosition X: §6"+ loc.getX() + " §aY: " + loc.getY() + " §aZ: " + loc.getZ();
+                //Updates row 2 of the scoreboard
+                scoreboard.updateRow(2, playerLoc);
+            }
         } catch(ConcurrentModificationException ex) {
             ex.printStackTrace();
         }
