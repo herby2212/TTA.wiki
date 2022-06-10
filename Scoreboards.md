@@ -9,6 +9,8 @@ This class features a **advanced scoreboard** with several features listed below
 * 48 Character support for pre 1.13.2 MC versions
    * Content can be provided via `List<String>` for the several rows
    * The content can be updated on a per row basis
+* Compatible with other scoreboard plugins
+   * If the player has a scoreboard that is **not set** on the DisplaySlot `SIDEBAR` it will get used and expanded
 
 
 ***
@@ -50,6 +52,15 @@ This class features a **advanced scoreboard** with several features listed below
 * `TTA_Scoreboards.updateContent(List<String> rowContents);` - updates all rows at once with the provided list of contents
     * if not enough rows are provided the left ones retain their value
     * if provided with null all rows get refreshed with their existing value
+
+### show
+* `TTA_Scoreboards.show();` - shows the scoreboard for the correponding player
+
+### hide
+* `TTA_Scoreboards.hide();` - hides the scoreboard for the corresponding player
+    * This function clears the scoreboard and a new scoreboard can be assigned e.g. from another plugin
+      * The **whole** scoreboard will get cleared not just the sidebar part
+    * The scoreboard instance still exists and can be reassigned to the player by using the .show() function
 
 ### remove
 * `TTA_Scoreboards.remove();` - deletes the scoreboard and removes it from the player
