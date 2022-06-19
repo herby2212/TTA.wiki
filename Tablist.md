@@ -1,5 +1,5 @@
 # General
-Function overview and API explanation for the Tablist part of TTA.
+Function overview and API explanation for the Tablist part (normal & animated) of TTA.
 
 ***
 
@@ -7,5 +7,10 @@ Function overview and API explanation for the Tablist part of TTA.
 ### sendTablist
 * `TTA_Methods.sendTablist(Player player, String header, String footer)` - sets a `Tablist` for the given player
 
+### sendAnimatedTablist
+* `TTA_Methods.sendAnimatedTablist(Player player, List<String> headers, List<String> footers, int refreshRateInTicks)` - sets a animated tablist for the given player
+  * the `refreshRateInTicks` is for both header and footer
+  * to change a header or footer re-execute this function with the updated parameters
+
 ## Notes
-Directly using the NMS_Tablist class is currently not recommended as it skips server version handling. For sending a Tablist the function above should be used.
+Directly using the NMS_Tablist or AnimatedTablist class is currently not recommended as it skips server version handling. For sending a Tablist the functions above should be used.
