@@ -27,3 +27,15 @@ This class features several methods for a easier version management of a plugin 
 ### matchVersion
 * `TTA_BukkitVersion.matchVersion(List<String> versions);` - checks a list of versions (e.g. 1.16.5, 1.14.4) against the server version
 * `TTA_BukkitVersion.matchVersion(List<String> versions, int parts);` - allows to set the amount of parts to check for a match (e.g. 1.16, 1.14 when `parts` = 2)
+
+### getMajorVersionAsInt
+* `TTA_BukkitVersion.getMajorVersionAsInt()` - returns the major version of the servers bukkit version as integer
+  * e.g. bukkit version = 1.18.2 => returns: 1
+
+### getMinorVersionAsInt
+* `TTA_BukkitVersion.getMinorVersionAsInt()` - returns the minor version of the servers bukkit version as integer
+  * e.g. bukkit version = 1.18.2 => returns: 18
+
+### getPatchVersionAsInt
+* `TTA_BukkitVersion.getPatchVersionAsInt()` - returns the patch version of the servers bukkit version as integer
+  * e.g. bukkit version = 1.18.2 => returns: 2
