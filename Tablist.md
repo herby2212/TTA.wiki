@@ -9,7 +9,7 @@ Function overview and API explanation for the Tablist part (normal & animated) o
 
 ### sendAnimatedTablist
 * `TTA_Methods.sendAnimatedTablist(Player player, List<String> headers, List<String> footers, int refreshRateInTicks)` - sets a animated tablist for the given player
-  * the `refreshRateInTicks` affects both the header and footer
+  * the `refreshRateInTicks` affects both the header and footer _(20 ticks = 1 second)_
   * to change a header or footer re-execute this function with the updated parameters
 
 ## Notes
